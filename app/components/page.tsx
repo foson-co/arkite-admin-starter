@@ -14,6 +14,9 @@ import {
   Combobox,
   CollapsibleSection,
   DatePicker,
+  DateRangePicker,
+  FileUpload,
+  Label,
   Divider,
   EmptyState,
   ErrorState,
@@ -48,6 +51,11 @@ const BIG_LIST = Array.from({ length: 10000 }, (_, i) => ({
 export default function ComponentsPage() {
   const [amount, setAmount] = useState<number | null>(42)
   const [date, setDate] = useState<Date | null>(null)
+  const [range, setRange] = useState<{ start: Date | null; end: Date | null }>({
+    start: null,
+    end: null,
+  })
+  const [files, setFiles] = useState<File[]>([])
   const [role, setRole] = useState<string | string[]>('editor')
   const [tags, setTags] = useState<string[]>(['alpha', 'beta'])
   const [color, setColor] = useState('#6a4dff')
@@ -72,6 +80,38 @@ export default function ComponentsPage() {
           </Link>
         )}
       />
+
+      <CollapsibleSection
+        title="Date ranges and attachments"
+        description="Try these controls in the Starter shell or open the industry gallery for the latest variants."
+        defaultOpen
+      >
+        <div className="grid min-w-0 gap-6 py-4 sm:grid-cols-2">
+          <div className="min-w-0 space-y-2">
+            <Label htmlFor="component-reporting-period">Reporting period</Label>
+            <DateRangePicker id="component-reporting-period" value={range} onChange={setRange} />
+            <p className="text-muted-foreground text-sm">
+              Enter a start and end date for an order report.
+            </p>
+          </div>
+          <div className="min-w-0 space-y-2">
+            <p id="component-attachment-label" className="text-sm font-medium">
+              Attachment
+            </p>
+            <FileUpload
+              aria-labelledby="component-attachment-label"
+              value={files}
+              onChange={setFiles}
+            />
+            <p className="text-muted-foreground text-sm">
+              Choose a file and review or remove it before saving.
+            </p>
+          </div>
+        </div>
+        <a className="text-link text-sm underline" href="https://ui.foson.co/themes/">
+          Try single-field dates, compact attachments, and validation in the industry gallery
+        </a>
+      </CollapsibleSection>
 
       <CollapsibleSection
         title="Inputs"

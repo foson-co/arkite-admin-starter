@@ -1,3 +1,39 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @import '@arkite-ui/core/styles.css';
+
+.starter-theme-select {
+  max-width: 10rem;
+}
+
+[data-starter-theme='finance'] main table :is(td, th) {
+  padding-block: 0.45rem;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-starter-theme='commerce'] main table :is(td, th) {
+  padding-block: 0.8rem;
+}
+
+[data-starter-theme='commerce'] main h1 {
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+[data-starter-theme='crm'] main table thead {
+  background: color-mix(in srgb, var(--color-background) 85%, var(--color-primary));
+}
+
+[data-starter-theme='crm'] main table tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--color-background) 94%, var(--color-primary));
+}
+
+@media (max-width: 639px) {
+  .starter-theme-select {
+    max-width: 7.25rem;
+  }
+
+  main {
+    min-width: 0;
+  }
+}

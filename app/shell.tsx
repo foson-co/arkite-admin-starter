@@ -29,6 +29,7 @@ import {
   Users,
 } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
+import { IndustryThemeSelect } from './industry-themes'
 
 // ── App-level wiring, done once ────────────────────────────────────────
 // Teach toast.fromError how to turn YOUR API errors into messages.
@@ -94,16 +95,22 @@ export function AppShell({ children }: { children: ReactNode }) {
       )}
       navbarLeft={<TenantSwitcher tenants={tenants} value={tenant} onChange={setTenant} />}
       navbarRight={
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={() => palette.setOpen(true)}
-          className="text-muted-foreground gap-2"
-        >
-          <Search size={14} />
-          Search…
-          <Kbd size="sm">⌘K</Kbd>
-        </Button>
+        <div className="flex min-w-0 items-center gap-2">
+          <IndustryThemeSelect />
+          <Button
+            variant="outline"
+            size="sm"
+            aria-label="Search pages"
+            onClick={() => palette.setOpen(true)}
+            className="text-muted-foreground gap-2"
+          >
+            <Search size={14} aria-hidden="true" />
+            <span className="hidden sm:inline">Search…</span>
+            <span className="hidden sm:inline">
+              <Kbd size="sm">⌘K</Kbd>
+            </span>
+          </Button>
+        </div>
       }
       // Desktop keeps the sidebar; below `md` the bottom tabs take over
       hideSidebar="mobile"
