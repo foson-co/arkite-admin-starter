@@ -18,19 +18,19 @@ jobs:
   # Only this preview push uses the reviewed static snapshot. A manual
   # dispatch or a regular main push builds the public source as before.
   preview:
-    if: startsWith(github.event.head_commit.message, 'deploy Community preview 5a9e88e21838')
+    if: startsWith(github.event.head_commit.message, 'deploy Community preview 14b673b3e09a')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 5a9e88e21838f5b7cc20759394399b1622eeaeb8
+          ref: 14b673b3e09af97665925f7558aff5929b32a166
           persist-credentials: false
           path: snapshot
       - uses: actions/upload-pages-artifact@v3
         with:
           path: snapshot
   build:
-    if: ${{ !startsWith(github.event.head_commit.message, 'deploy Community preview 5a9e88e21838') }}
+    if: ${{ !startsWith(github.event.head_commit.message, 'deploy Community preview 14b673b3e09a') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

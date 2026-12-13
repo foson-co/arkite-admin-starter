@@ -28,6 +28,10 @@ pnpm dev
 
 Open [localhost:3000](http://localhost:3000). The [Users page](http://localhost:3000/users) calls the included mock API.
 
+## Explore the hosted preview
+
+Try the [component examples](https://starter.foson.co/components/), [interactive reports](https://starter.foson.co/reports/) and [mobile directory](https://starter.foson.co/users/). The hosted demo uses sample records. See the [version guides](https://ui.foson.co/guides/) before copying an example into a project using the stable template.
+
 ## Try the responsive directory
 
 Open [Users](https://starter.foson.co/users/), sort by name and select a row. Narrow the window to see the same selection in a card. The available content width determines the layout, so a tablet with the sidebar open can show cards too.
